@@ -2,6 +2,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": "frontend/dist",
   "framework": "vite",
+  "installCommand": "npm install",
+  "functions": {},
   "rewrites": [
     {
       "source": "/(.*)",
