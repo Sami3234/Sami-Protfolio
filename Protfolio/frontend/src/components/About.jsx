@@ -71,7 +71,7 @@ const About = () => {
                 <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 rounded-full transform -rotate-6 animate-pulse animation-delay-1000"></div>
                 <div className="absolute inset-2 bg-white rounded-full flex items-center justify-center overflow-hidden shadow-2xl">
                   <img 
-                    src="/images/profille-sami.jpg" 
+                    src="/images/profile-sami.jpg" 
                     alt="Sami Khan" 
                     className="w-full h-full object-cover rounded-full transition-all duration-500 group-hover:scale-110 group-hover:brightness-110"
                   />
@@ -164,7 +164,7 @@ const About = () => {
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowProfileModal(false)}>
           <div className="relative max-w-4xl max-h-[90vh] overflow-hidden rounded-2xl shadow-2xl">
             <img 
-              src="/images/profille-sami.jpg" 
+              src="/images/profile-sami.jpg" 
               alt="Sami Khan" 
               className="w-full h-full object-contain"
             />
