@@ -81,15 +81,26 @@ const Footer = () => {
   }
 
   return (
-    <footer className="bg-gray-900 text-white">
-      <div className="container-custom">
+    <footer className="bg-gray-900 dark:bg-black text-white relative overflow-hidden">
+      {/* Gradient Line */}
+      <div className="h-1 bg-gradient-to-r from-primary-500 via-secondary-500 to-accent-500"></div>
+      
+      {/* Background Elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-20 left-20 w-72 h-72 bg-primary-500/10 rounded-full mix-blend-multiply filter blur-xl animate-float"></div>
+        <div className="absolute bottom-20 right-20 w-72 h-72 bg-secondary-500/10 rounded-full mix-blend-multiply filter blur-xl animate-float animation-delay-2000"></div>
+      </div>
+
+      <div className="container-custom relative z-10">
         {/* Main Footer Content */}
-        <div className="py-16">
-          <div className="grid lg:grid-cols-4 gap-8">
+        <div className="py-20">
+          <div className="grid lg:grid-cols-4 gap-12">
             {/* Brand Section */}
             <div className="lg:col-span-1">
-              <h3 className="text-2xl font-bold text-primary-400 mb-4">Sami Khan</h3>
-              <p className="text-gray-400 mb-6 leading-relaxed">
+              <h3 className="text-3xl font-bold font-display mb-6">
+                <span className="gradient-text">Sami Khan</span>
+              </h3>
+              <p className="text-gray-400 mb-8 leading-relaxed text-lg">
                 A passionate web developer dedicated to creating amazing digital experiences 
                 and turning ideas into reality through code and design.
               </p>
@@ -102,9 +113,11 @@ const Footer = () => {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition-colors duration-200"
+                    className="w-12 h-12 glass-card rounded-2xl flex items-center justify-center text-gray-400 hover:text-white hover:scale-110 transition-all duration-300 group"
                   >
-                    {social.icon}
+                    <div className="group-hover:scale-110 transition-transform duration-300">
+                      {social.icon}
+                    </div>
                   </a>
                 ))}
               </div>
@@ -113,8 +126,10 @@ const Footer = () => {
             {/* Footer Links */}
             {footerLinks.map((section, index) => (
               <div key={index}>
-                <h4 className="text-lg font-semibold text-white mb-4">{section.title}</h4>
-                <ul className="space-y-2">
+                <h4 className="text-xl font-bold text-white mb-6">
+                  <span className="gradient-text-secondary">{section.title}</span>
+                </h4>
+                <ul className="space-y-3">
                   {section.links.map((link, linkIndex) => (
                     <li key={linkIndex}>
                       <a
@@ -123,7 +138,7 @@ const Footer = () => {
                           e.preventDefault()
                           scrollToSection(link.href)
                         } : undefined}
-                        className="text-gray-400 hover:text-primary-400 transition-colors duration-200"
+                        className="text-gray-400 hover:text-white transition-all duration-300 hover:translate-x-2 block"
                       >
                         {link.name}
                       </a>
@@ -160,9 +175,9 @@ const Footer = () => {
       {/* Back to Top Button */}
       <button
         onClick={() => scrollToSection('#home')}
-        className="fixed bottom-8 right-8 w-12 h-12 bg-primary-600 text-white rounded-full shadow-lg hover:bg-primary-700 transition-colors duration-200 flex items-center justify-center z-50"
+        className="fixed bottom-8 right-8 w-14 h-14 glass-card text-white rounded-2xl shadow-2xl hover:scale-110 transition-all duration-300 flex items-center justify-center z-50 group"
       >
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
         </svg>
       </button>

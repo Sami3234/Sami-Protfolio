@@ -99,27 +99,35 @@ const Contact = () => {
   ]
 
   return (
-    <section id="contact" className="section-padding bg-white">
-      <div className="container-custom">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Get In Touch
+    <section id="contact" className="section-padding bg-white dark:bg-gray-900 relative overflow-hidden">
+      {/* Background Elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-20 right-20 w-72 h-72 bg-secondary-200 dark:bg-secondary-800 rounded-full mix-blend-multiply filter blur-xl animate-float opacity-20"></div>
+        <div className="absolute bottom-20 left-20 w-72 h-72 bg-accent-200 dark:bg-accent-800 rounded-full mix-blend-multiply filter blur-xl animate-float animation-delay-2000 opacity-20"></div>
+      </div>
+
+      <div className="container-custom relative z-10">
+        <div className="text-center mb-20 scroll-reveal">
+          <h2 className="text-5xl md:text-6xl font-bold font-display mb-6">
+            <span className="gradient-text">Get In Touch</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
             I'm always interested in hearing about new opportunities and exciting projects. 
             Let's work together to bring your ideas to life!
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-12 scroll-reveal">
           {/* Contact Form */}
-          <div className="bg-gray-50 rounded-2xl p-8">
-            <h3 className="text-2xl font-bold text-gray-900 mb-6">Send Message</h3>
+          <div className="glass-card p-8 rounded-3xl">
+            <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">
+              <span className="gradient-text-secondary">Send Message</span>
+            </h3>
             
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Name
                   </label>
                   <input
@@ -129,12 +137,12 @@ const Contact = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors duration-200"
+                    className="w-full px-4 py-3 glass-card border-0 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
                     placeholder="Your name"
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Email
                   </label>
                   <input
@@ -144,14 +152,14 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors duration-200"
+                    className="w-full px-4 py-3 glass-card border-0 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
                     placeholder="your.email@example.com"
                   />
                 </div>
               </div>
               
               <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="subject" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Subject
                 </label>
                 <input
@@ -161,13 +169,13 @@ const Contact = () => {
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors duration-200"
+                  className="w-full px-4 py-3 glass-card border-0 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
                   placeholder="What's this about?"
                 />
               </div>
               
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Message
                 </label>
                 <textarea
@@ -177,16 +185,16 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   rows={6}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors duration-200 resize-none"
+                  className="w-full px-4 py-3 glass-card border-0 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 resize-none text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
                   placeholder="Tell me about your project..."
                 />
               </div>
 
               {submitStatus && (
-                <div className={`p-4 rounded-lg ${
+                <div className={`p-4 rounded-xl ${
                   submitStatus === 'success' 
-                    ? 'bg-green-50 text-green-700 border border-green-200' 
-                    : 'bg-red-50 text-red-700 border border-red-200'
+                    ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800' 
+                    : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800'
                 }`}>
                   {submitStatus === 'success' 
                     ? 'Thank you! Your message has been sent successfully.' 
@@ -198,9 +206,21 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full btn-primary text-lg py-3 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full btn-primary text-lg py-4 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isSubmitting ? 'Sending...' : 'Send Message'}
+                {isSubmitting ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                    Sending...
+                  </span>
+                ) : (
+                  <span className="flex items-center justify-center gap-2">
+                    Send Message
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                    </svg>
+                  </span>
+                )}
               </button>
             </form>
           </div>
@@ -208,25 +228,29 @@ const Contact = () => {
           {/* Contact Information */}
           <div className="space-y-8">
             <div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Contact Information</h3>
-              <div className="space-y-4">
+              <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">
+                <span className="gradient-text-accent">Contact Information</span>
+              </h3>
+              <div className="space-y-6">
                 {contactInfo.map((info, index) => (
-                  <div key={index} className="flex items-center space-x-4">
-                    <div className="flex-shrink-0 w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center text-primary-600">
-                      {info.icon}
-                    </div>
-                    <div>
-                      <p className="font-medium text-gray-900">{info.title}</p>
-                      {info.link ? (
-                        <a
-                          href={info.link}
-                          className="text-primary-600 hover:text-primary-700 transition-colors duration-200"
-                        >
-                          {info.value}
-                        </a>
-                      ) : (
-                        <p className="text-gray-600">{info.value}</p>
-                      )}
+                  <div key={index} className="glass-card p-6 rounded-2xl hover:scale-105 transition-all duration-300 group">
+                    <div className="flex items-center space-x-4">
+                      <div className="flex-shrink-0 w-14 h-14 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-2xl flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300">
+                        {info.icon}
+                      </div>
+                      <div>
+                        <p className="font-bold text-gray-900 dark:text-white text-lg">{info.title}</p>
+                        {info.link ? (
+                          <a
+                            href={info.link}
+                            className="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200 font-medium"
+                          >
+                            {info.value}
+                          </a>
+                        ) : (
+                          <p className="text-gray-600 dark:text-gray-300 font-medium">{info.value}</p>
+                        )}
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -235,31 +259,37 @@ const Contact = () => {
 
             {/* Social Links */}
             <div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Follow Me</h3>
-              <div className="flex space-x-4">
+              <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">
+                <span className="gradient-text-secondary">Follow Me</span>
+              </h3>
+              <div className="flex flex-wrap gap-4">
                 {socialLinks.map((social, index) => (
                   <a
                     key={index}
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center text-primary-600 hover:bg-primary-200 hover:text-primary-700 transition-colors duration-200"
+                    className="glass-card w-16 h-16 rounded-2xl flex items-center justify-center text-gray-700 dark:text-gray-300 hover:scale-110 hover:shadow-lg transition-all duration-300 group"
                   >
-                    {social.icon}
+                    <div className="group-hover:scale-110 transition-transform duration-300">
+                      {social.icon}
+                    </div>
                   </a>
                 ))}
               </div>
             </div>
 
             {/* Availability */}
-            <div className="bg-gradient-to-r from-primary-50 to-primary-100 rounded-xl p-6">
-              <h4 className="text-lg font-semibold text-gray-900 mb-2">Availability</h4>
-              <p className="text-gray-600 mb-4">
+            <div className="glass-card p-8 rounded-3xl">
+              <h4 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                <span className="gradient-text">Availability</span>
+              </h4>
+              <p className="text-gray-600 dark:text-gray-300 mb-6 text-lg">
                 I'm currently available for freelance work and full-time opportunities.
               </p>
-              <div className="flex items-center space-x-2">
-                <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-                <span className="text-sm font-medium text-green-700">Available for new projects</span>
+              <div className="flex items-center space-x-3">
+                <div className="w-4 h-4 bg-gradient-to-r from-green-400 to-green-600 rounded-full animate-pulse shadow-lg"></div>
+                <span className="text-lg font-semibold text-green-600 dark:text-green-400">Available for new projects</span>
               </div>
             </div>
           </div>
