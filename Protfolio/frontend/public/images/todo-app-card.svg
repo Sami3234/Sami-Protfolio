@@ -1,0 +1,28 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" rx="36" fill="#0F172A"/>
+  <rect x="70" y="70" width="1060" height="660" rx="28" fill="#F8FAFC"/>
+  <rect x="70" y="70" width="1060" height="92" rx="28" fill="#14B8A6"/>
+  <circle cx="122" cy="116" r="10" fill="#CCFBF1"/>
+  <circle cx="158" cy="116" r="10" fill="#99F6E4"/>
+  <circle cx="194" cy="116" r="10" fill="#5EEAD4"/>
+  <text x="840" y="124" fill="#F8FAFC" font-family="Arial, sans-serif" font-size="34" font-weight="700">Todo App</text>
+  <rect x="122" y="214" width="390" height="74" rx="18" fill="#E2E8F0"/>
+  <text x="150" y="260" fill="#475569" font-family="Arial, sans-serif" font-size="30">Add a new task...</text>
+  <rect x="532" y="214" width="188" height="74" rx="18" fill="#14B8A6"/>
+  <text x="585" y="260" fill="#F8FAFC" font-family="Arial, sans-serif" font-size="30" font-weight="700">Add Task</text>
+  <rect x="122" y="338" width="956" height="88" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+  <rect x="154" y="366" width="30" height="30" rx="8" fill="#14B8A6"/>
+  <text x="214" y="391" fill="#0F172A" font-family="Arial, sans-serif" font-size="30" font-weight="700">Finish mobile responsive layout</text>
+  <rect x="962" y="358" width="84" height="46" rx="14" fill="#CCFBF1"/>
+  <text x="980" y="389" fill="#0F766E" font-family="Arial, sans-serif" font-size="22" font-weight="700">Done</text>
+  <rect x="122" y="454" width="956" height="88" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+  <rect x="154" y="482" width="30" height="30" rx="8" fill="#E2E8F0"/>
+  <text x="214" y="507" fill="#0F172A" font-family="Arial, sans-serif" font-size="30" font-weight="700">Connect local storage and filters</text>
+  <rect x="935" y="474" width="111" height="46" rx="14" fill="#FEF3C7"/>
+  <text x="963" y="505" fill="#B45309" font-family="Arial, sans-serif" font-size="22" font-weight="700">Pending</text>
+  <rect x="122" y="570" width="956" height="88" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+  <rect x="154" y="598" width="30" height="30" rx="8" fill="#E2E8F0"/>
+  <text x="214" y="623" fill="#0F172A" font-family="Arial, sans-serif" font-size="30" font-weight="700">Polish task cards and dark mode</text>
+  <rect x="932" y="590" width="114" height="46" rx="14" fill="#DBEAFE"/>
+  <text x="966" y="621" fill="#1D4ED8" font-family="Arial, sans-serif" font-size="22" font-weight="700">Today</text>
+</svg>

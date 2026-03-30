@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 const Header = ({ isDarkMode, toggleTheme }) => {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -6,11 +6,22 @@ const Header = ({ isDarkMode, toggleTheme }) => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
+      setIsScrolled(window.scrollY > 20)
+    }
+
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setIsMobileMenuOpen(false)
+      }
     }
 
     window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleResize)
+    }
   }, [])
 
   const navItems = [
@@ -30,103 +41,87 @@ const Header = ({ isDarkMode, toggleTheme }) => {
   }
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-      isScrolled 
-        ? 'navbar-blur shadow-2xl border-b border-white/10 dark:border-gray-700/20' 
-        : 'bg-transparent'
-    }`}>
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 lg:px-8">
       <div className="container-custom">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <div className="flex items-center">
-            <h1 className="text-3xl font-bold font-display gradient-text">
-              Sami Khan
-            </h1>
-          </div>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <button
-                key={item.name}
-                onClick={() => scrollToSection(item.href)}
-                className="relative text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium transition-all duration-300 group"
-              >
-                {item.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-500 to-secondary-500 transition-all duration-300 group-hover:w-full"></span>
-              </button>
-            ))}
-          </nav>
-
-          {/* Theme Toggle & Mobile Menu Button */}
-          <div className="flex items-center space-x-4">
-            {/* Theme Toggle */}
+        <div
+          className={`nav-surface transition duration-300 ${
+            isScrolled || isMobileMenuOpen
+              ? 'border-black/5 bg-white/90 shadow-xl dark:border-slate-700/60 dark:bg-slate-950/92'
+              : 'border-white/60 bg-white/72 dark:border-slate-700/50 dark:bg-slate-900/80'
+          }`}
+        >
+          <div className="flex items-center justify-between gap-3">
             <button
-              onClick={toggleTheme}
-              className="relative w-12 h-6 bg-gray-300 dark:bg-gray-600 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-500"
+              onClick={() => scrollToSection('#home')}
+              className="text-left leading-none"
+              aria-label="Go to home section"
             >
-              <div className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-md transition-transform duration-300 ${
-                isDarkMode ? 'translate-x-6' : 'translate-x-0'
-              }`}>
-                {isDarkMode ? (
-                  <svg className="w-3 h-3 text-gray-600 mt-1 ml-1" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
-                  </svg>
-                ) : (
-                  <svg className="w-3 h-3 text-yellow-500 mt-1 ml-1" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clipRule="evenodd" />
-                  </svg>
-                )}
-              </div>
+              <h1 className="font-display text-base font-bold sm:text-2xl">Sami Khan</h1>
+              <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text-secondary)]">
+                Team4Stack
+              </p>
             </button>
 
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden p-2 rounded-xl glass-card hover:scale-105 transition-all duration-300"
-            >
-              <svg
-                className="w-6 h-6 text-gray-700 dark:text-gray-300"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                {isMobileMenuOpen ? (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                ) : (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                )}
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden glass-card mx-4 mb-4 rounded-2xl border border-white/10 dark:border-gray-700/20">
-            <div className="px-6 py-4 space-y-2">
+            <nav className="hidden items-center gap-5 md:flex lg:gap-6">
               {navItems.map((item) => (
                 <button
                   key={item.name}
                   onClick={() => scrollToSection(item.href)}
-                  className="block w-full text-left px-4 py-3 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-white/10 dark:hover:bg-gray-700/20 rounded-xl font-medium transition-all duration-300"
+                  className="text-sm font-semibold text-[var(--text-secondary)] transition hover:text-primary-700 dark:hover:text-cyan-300"
                 >
                   {item.name}
                 </button>
               ))}
+            </nav>
+
+            <div className="flex items-center gap-2">
+              <button
+                onClick={toggleTheme}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-black/5 bg-white/75 text-[var(--text-primary)] transition hover:-translate-y-0.5 dark:border-slate-700/60 dark:bg-slate-800/90"
+                aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+              >
+                {isDarkMode ? (
+                  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z" />
+                  </svg>
+                ) : (
+                  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 3v2.25M12 18.75V21M5.64 5.64l1.59 1.59M16.77 16.77l1.59 1.59M3 12h2.25M18.75 12H21M5.64 18.36l1.59-1.59M16.77 7.23l1.59-1.59M15.75 12A3.75 3.75 0 1112 8.25 3.75 3.75 0 0115.75 12z" />
+                  </svg>
+                )}
+              </button>
+
+              <button
+                onClick={() => setIsMobileMenuOpen((current) => !current)}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-black/5 bg-white/75 text-[var(--text-primary)] transition hover:-translate-y-0.5 md:hidden dark:border-slate-700/60 dark:bg-slate-800/90"
+                aria-label="Toggle mobile menu"
+              >
+                <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  {isMobileMenuOpen ? (
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M6 6l12 12M18 6L6 18" />
+                  ) : (
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 7h16M4 12h16M4 17h16" />
+                  )}
+                </svg>
+              </button>
             </div>
           </div>
-        )}
+
+          {isMobileMenuOpen && (
+            <div className="mt-4 rounded-[24px] border border-white/60 bg-white/88 p-3 shadow-lg md:hidden dark:border-slate-700/60 dark:bg-slate-950/94">
+              {navItems.map((item) => (
+                <button
+                  key={item.name}
+                  onClick={() => scrollToSection(item.href)}
+                  className="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-sm font-semibold text-[var(--text-primary)] transition hover:bg-primary-50 dark:hover:bg-slate-900/90"
+                >
+                  <span>{item.name}</span>
+                  <span className="text-primary-600">/</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </header>
   )

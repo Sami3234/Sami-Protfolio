@@ -1,0 +1,57 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" rx="40" fill="#0B1320"/>
+  <rect x="40" y="40" width="1120" height="720" rx="28" fill="#101C2E"/>
+  <rect x="78" y="78" width="1044" height="644" rx="20" fill="#132238"/>
+  <g opacity="0.25" stroke="#2B3D5B">
+    <path d="M130 78V722"/>
+    <path d="M182 78V722"/>
+    <path d="M234 78V722"/>
+    <path d="M286 78V722"/>
+    <path d="M338 78V722"/>
+    <path d="M390 78V722"/>
+    <path d="M442 78V722"/>
+    <path d="M494 78V722"/>
+    <path d="M546 78V722"/>
+    <path d="M598 78V722"/>
+    <path d="M650 78V722"/>
+    <path d="M702 78V722"/>
+    <path d="M754 78V722"/>
+    <path d="M806 78V722"/>
+    <path d="M858 78V722"/>
+    <path d="M910 78V722"/>
+    <path d="M962 78V722"/>
+    <path d="M1014 78V722"/>
+    <path d="M1066 78V722"/>
+    <path d="M1118 78V722"/>
+    <path d="M78 130H1122"/>
+    <path d="M78 182H1122"/>
+    <path d="M78 234H1122"/>
+    <path d="M78 286H1122"/>
+    <path d="M78 338H1122"/>
+    <path d="M78 390H1122"/>
+    <path d="M78 442H1122"/>
+    <path d="M78 494H1122"/>
+    <path d="M78 546H1122"/>
+    <path d="M78 598H1122"/>
+    <path d="M78 650H1122"/>
+    <path d="M78 702H1122"/>
+  </g>
+  <rect x="120" y="120" width="156" height="156" rx="18" fill="#22C55E"/>
+  <rect x="276" y="120" width="156" height="156" rx="18" fill="#22C55E"/>
+  <rect x="432" y="120" width="156" height="156" rx="18" fill="#22C55E"/>
+  <rect x="588" y="120" width="156" height="156" rx="18" fill="#22C55E"/>
+  <rect x="588" y="276" width="156" height="156" rx="18" fill="#22C55E"/>
+  <rect x="588" y="432" width="156" height="156" rx="18" fill="#22C55E"/>
+  <rect x="744" y="432" width="156" height="156" rx="18" fill="#22C55E"/>
+  <rect x="900" y="432" width="156" height="156" rx="18" fill="#16A34A"/>
+  <circle cx="948" cy="482" r="10" fill="#E5F9EC"/>
+  <circle cx="1008" cy="482" r="10" fill="#E5F9EC"/>
+  <path d="M950 530C965 542 992 542 1008 530" stroke="#E5F9EC" stroke-width="10" stroke-linecap="round"/>
+  <rect x="900" y="276" width="156" height="156" rx="18" fill="#F97316"/>
+  <path d="M972 320L991 359H1034L999 384L1012 424L972 400L932 424L945 384L910 359H953L972 320Z" fill="#FFF7ED"/>
+  <rect x="120" y="596" width="250" height="74" rx="18" fill="#0E1726" stroke="#1F3350"/>
+  <text x="145" y="642" fill="#E2E8F0" font-family="Arial, sans-serif" font-size="34" font-weight="700">SCORE: 128</text>
+  <rect x="780" y="596" width="276" height="74" rx="18" fill="#0E1726" stroke="#1F3350"/>
+  <text x="810" y="642" fill="#93C5FD" font-family="Arial, sans-serif" font-size="30" font-weight="700">LEVEL 4</text>
+  <text x="120" y="740" fill="#94A3B8" font-family="Arial, sans-serif" font-size="28">Classic Snake Game Style Preview</text>
+</svg>
