@@ -1,0 +1,100 @@
+.logo img { animation:logo-reveal .75s ease-out }
+@keyframes logo-reveal { from { clip-path:inset(0 100% 0 0);transform:translateX(-8px) } to { clip-path:inset(0) } }
+header nav { gap:clamp(16px,2.35vw,44px) }
+.intro .roles { gap:12px;min-height:28px }
+.roles span { animation:role-in .5s ease-out }
+.roles button { width:28px;height:28px;color:#e0e0df;font-size:13px }
+@keyframes role-in { from { opacity:0;transform:translateY(6px) } }
+.hero-links,.skill-heading,.service-actions,.activity>div:first-child,.activity>div:last-child a {
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap
+}
+.hero-links .download { font-size:14px;font-weight:700;padding:12px 0 }
+.download svg { color:var(--hot);font-size:18px }
+#home .specks { transform:translate(calc(-2 * var(--px,0px)),calc(-2 * var(--py,0px)));transition:transform .6s ease-out }
+#home .specks:before {
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 75% 10%,#ffbd6918,transparent 45%)
+}
+.mobile-chat { display:none }
+.chat {
+  position:fixed;bottom:22px;right:clamp(8px,1.2vw,30px);z-index:4;
+  font-size:24px;border-radius:50%;width:46px;height:46px;
+  border:1px solid #ffffff45;box-shadow:0 6px 22px #0006;
+  background:#101b1eed;transition:opacity .25s,transform .25s
+}
+.chat:hover { color:#86e6b2;transform:translateY(-3px) }
+header:not(.scrolled) ~ .chat,header:has(nav.open,nav a[href="#contact"][aria-current]) ~ .chat { visibility:hidden }
+.chapter h2,.journey h2 { font-size:clamp(54px,6.5vw,108px);margin:16px 0 38px }
+.skill-heading button,.service-actions,.activity>div:first-child button { font-size:14px;font-weight:700 }
+.service-actions svg,.activity svg { color:var(--hot);font-size:18px }
+.skill-heading { justify-content:space-between;margin-bottom:22px;gap:8px }
+.skill-heading h3 { margin:0 }
+.skill-heading button { color:#b0babf;gap:5px;font-size:13px;padding:8px 0 }
+.skill-heading button:hover { color:var(--hot) }
+.journey { margin-top:80px;scroll-margin-top:110px }
+.journey .education li { padding-bottom:36px;font-size:clamp(15px,1.1vw,18px) }
+.journey .education strong { font:600 clamp(22px,1.9vw,30px) Space,sans-serif;letter-spacing:-.04em;margin-bottom:7px }
+.journey .education li:after { top:9px;box-shadow:0 0 0 5px #ff873119 }
+.journey .education li span { font-size:14px }
+.activity { padding:16px 0;border-block:1px solid var(--line) }
+.activity>div:first-child,.activity>div:last-child a { justify-content:space-between;gap:10px }
+.activity>div:first-child a { font-weight:750 }
+.activity>div:last-child a,.activity p { font-size:14px;padding:10px 0 0;color:#d4d7d7;max-width:none;overflow-wrap:anywhere;margin:0 }
+.activity>div:last-child a:hover { color:var(--hot) }
+.activity time { color:#a8b1b6;font-size:12px }
+.services { display:grid;grid-template-columns:41% 1fr;gap:7% }
+.services h2 { font-size:clamp(54px,5.9vw,104px);margin-bottom:22px }
+.service { border-top:1px solid var(--line) }
+.service:last-child { border-bottom:1px solid var(--line) }
+.service h3 button { width:100%;padding:26px 0;justify-content:start;text-align:left;gap:18px;letter-spacing:inherit }
+.service h3 button svg { font-size:.9em;color:var(--hot);flex:none }
+.service h3 button svg:last-child { margin-left:auto;transition:transform .32s }
+.service [aria-expanded=true] svg:last-child { transform:rotate(180deg) }
+.service>div { padding:0 0 30px;animation:in .35s ease-out }
+.service p { max-width:48ch;margin-bottom:18px }
+.service-actions { gap:10px 24px }
+.service-actions>* { gap:7px;padding:6px 0 }
+@supports(animation-timeline:view()) {
+  .chapter h2,.service,.journey h2 {
+    animation:in linear both;animation-timeline:view();animation-range:entry 0% cover 20%
+  }
+  .journey .education li:before {
+    background:var(--hot);width:2px;border:none;transform-origin:top;
+    animation:trace linear both;animation-timeline:view();animation-range:entry 5% cover 52%
+  }
+  @keyframes trace { from { transform:scaleY(0) } to { transform:scaleY(1) } }
+}
+@media(max-width:960px) {
+  .services { grid-template-columns:1fr;gap:40px }
+  .services p { max-width:50ch }
+  .chat { width:40px;height:40px;font-size:21px;right:6px }
+}
+@media(max-width:900px) {
+  .chat { display:none }
+  .bar { gap:clamp(10px,3.5vw,18px) }
+  .mobile-chat { display:flex;justify-content:center;width:40px;height:40px;font-size:22px;border:1px solid #ffffff80;border-radius:50% }
+}
+@media(max-width:760px) {
+  .chapter h2,.journey h2 { font-size:clamp(46px,12.5vw,72px);margin:12px 0 24px }
+  .hero-links { gap:18px }
+  .hero-links .download { font-size:13px;gap:7px }
+  .intro .roles { font-size:11px;gap:9px }
+  .skill-heading button { font-size:12px }
+  .service h3 button { font-size:clamp(21px,5.5vw,26px);gap:12px }
+  .journey { margin-top:54px }
+  .journey .education li { padding-bottom:26px }
+  .activity>div:first-child button { font-size:12px;gap:6px }
+  header nav.open { max-height:calc(100svh - 74px);overflow:auto;gap:18px;padding:24px }
+  #contact footer { gap:16px }
+}
+@media(max-width:380px) {
+  .hero-links { gap:12px }
+  .hero-links .pill { padding:12px 14px;font-size:13px;gap:9px }
+  .hero-links .download { font-size:12px }
+  .intro .roles:before { width:22px }
+  .intro .roles { font-size:10px }
+  .skill-heading h3 { font-size:22px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .roles button { display:none }
+}

@@ -2,13 +2,28 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="./portraits/hero-small.webp" media="(width <= 760px)" />
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="./portraits/hero.webp" media="(width > 760px)" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2" />
     <meta
       name="description"
-      content="Sami Khan portfolio featuring responsive web projects, Team4Stack work, and updated BSSE 4th semester details."
+      content="Sami Khan portfolio featuring MERN Stack and Flutter projects, Team4Stack work, and BSSE 6th semester at COMSATS Vehari."
     />
-    <title>Sami Khan | Portfolio</title>
+    <title>Sami Khan | MERN Stack &amp; Flutter Developer in Vehari</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sami Khan | Web and mobile developer" />
+    <meta property="og:description" content="Explore Sami's web and Flutter projects, Team4Stack and StylesNest." />
+    <meta property="og:image" content="/portraits/sami-hero.jpg" />
+    <meta property="og:image:alt" content="Portrait of Sami Khan" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#070d10" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Person","name":"Sami Khan","jobTitle":"Web and mobile developer","sameAs":["https://github.com/Sami3234","https://www.tiktok.com/@m.sami_daha"],"knowsAbout":["Flutter","MERN Stack","React","Dart"]}
+    </script>
   </head>
   <body>
     <div id="root"></div>

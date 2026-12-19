@@ -1,0 +1,62 @@
+.arcade {
+  min-width:0;
+  width:100%;
+  max-width:640px;
+  justify-self:end;
+  --muted:#c5cbca;
+  font:600 12px Space,sans-serif;
+}
+.arcade-bar,.arcade-hint,.arcade-title {
+  display:flex;
+  align-items:center;
+}
+.arcade-bar { gap:10px; margin-bottom:8px }
+.arcade-title { gap:10px;letter-spacing:.12em;text-transform:uppercase;margin-right:auto }
+.arcade-title svg { color:var(--hot);font-size:21px }
+.arcade output { font-variant-numeric:tabular-nums;color:var(--hot);font-size:15px;letter-spacing:.07em;min-width:3ch }
+.arcade-bar button { height:34px;width:34px;font-size:17px;border-radius:50%;border:1px solid #ffffff40 }
+.arcade-bar button:hover { border-color:var(--hot) }
+.arcade-score { font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted) }
+.arcade-field {
+  position:relative;
+  background:
+    linear-gradient(#ffad7766,#ffad7766) top left / 13px 1px,
+    linear-gradient(#ffad7766,#ffad7766) top left / 1px 13px,
+    linear-gradient(#ffad7766,#ffad7766) top right / 13px 1px,
+    linear-gradient(#ffad7766,#ffad7766) top right / 1px 13px,
+    linear-gradient(#ffad7766,#ffad7766) bottom left / 13px 1px,
+    linear-gradient(#ffad7766,#ffad7766) bottom left / 1px 13px,
+    linear-gradient(#ffad7766,#ffad7766) bottom right / 13px 1px,
+    linear-gradient(#ffad7766,#ffad7766) bottom right / 1px 13px,
+    radial-gradient(ellipse,#09151977,transparent 80%);
+  background-repeat:no-repeat;
+}
+.arcade-field:before {
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle,#ffffff2a 1px,transparent 1.2px) center / 19px 19px;
+  mask-image:radial-gradient(ellipse,#000 30%,#0004);
+}
+.arcade canvas { display:block;width:100%;height:var(--board-height);position:relative;touch-action:pan-y;cursor:none }
+.arcade-hint { justify-content:center;gap:8px;margin-top:10px;color:var(--muted);font:550 13px Manrope,sans-serif }
+.arcade-hint svg { color:var(--hot);font-size:16px }
+.arcade-hint .touch-hint { display:none }
+.arcade.paused canvas { cursor:pointer }
+.arcade.paused .arcade-field:after {
+  content:'Resume game';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  color:var(--paper);background:var(--ink);border:1px solid var(--hot);border-radius:40px;
+  font-size:14px;padding:12px 18px;pointer-events:none;white-space:nowrap;
+}
+@media(pointer:coarse) {
+  .arcade-hint .mouse-hint { display:none }
+  .arcade-hint .touch-hint { display:inline }
+}
+@media(max-width:760px) {
+  .arcade { justify-self:start;max-width:500px }
+}
+@media(max-width:1000px) {
+  .arcade-bar { gap:6px }
+  .arcade-title { font-size:11px;gap:6px }
+}
+@media(max-width:370px) {
+  .arcade-score { display:none }
+}

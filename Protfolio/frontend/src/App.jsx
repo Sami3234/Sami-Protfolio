@@ -1,68 +1,24 @@
-import { useEffect, useState } from 'react'
-import Header from './components/Header'
-import Hero from './components/Hero'
-import About from './components/About'
-import Projects from './components/Projects'
-import Skills from './components/Skills'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
+import { useState } from 'react'
+import Navigation from './components/Navigation'
+import Chat from './components/Chat'
+import Portraits from './sections/Portraits'
+import Projects, { ProjectDetails } from './sections/Projects'
+import Skills from './sections/Skills'
+import Services from './sections/Services'
+import Contact from './sections/Contact'
 
-function App() {
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    if (typeof window === 'undefined') {
-      return false
-    }
-
-    const savedTheme = window.localStorage.getItem('theme')
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-
-    if (savedTheme) {
-      return savedTheme === 'dark'
-    }
-
-    return prefersDark
-  })
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', isDarkMode ? 'dark' : 'light')
-    document.documentElement.classList.toggle('dark', isDarkMode)
-    window.localStorage.setItem('theme', isDarkMode ? 'dark' : 'light')
-  }, [isDarkMode])
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible')
-          }
-        })
-      },
-      {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px',
-      }
-    )
-
-    const revealElements = document.querySelectorAll('.reveal-in')
-    revealElements.forEach((element) => observer.observe(element))
-
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <div className="min-h-screen bg-[var(--page-bg)] text-[var(--text-primary)] transition-colors duration-300">
-      <Header isDarkMode={isDarkMode} toggleTheme={() => setIsDarkMode((current) => !current)} />
-      <main className="overflow-x-hidden">
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
-  )
+export default function App() {
+  const [selected, select] = useState(null)
+  return <>
+    <Navigation/>
+    <main>
+      <Portraits/>
+      <Projects onOpen={select}/>
+      <Skills onOpen={select}/>
+      <Services onOpen={select}/>
+      <Contact/>
+    </main>
+    <Chat className="chat"/>
+    {selected && <ProjectDetails project={selected} onDismiss={() => select(null)}/>}
+  </>
 }
-
-export default App
